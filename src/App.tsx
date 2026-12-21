@@ -1,10 +1,9 @@
 import './App.css'
+import { Hola } from './components/hola'
 
 function App() {
   return (
-    <>
-      hola
-    </>
+    <Hola />
   )
 }
 
