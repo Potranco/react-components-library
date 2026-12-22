@@ -47,4 +47,6 @@ const ButtonTooltip = ({
     )
 }
 
-export default ButtonTooltip
+export {
+    ButtonTooltip
+}

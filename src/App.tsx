@@ -1,6 +1,6 @@
 import './App.css'
 import { Hola } from './components/hola'
-import ButtonTooltip from './components/ButtonTooltip/ButtonTooltip'
+import { ButtonTooltip } from './components/ButtonTooltip/ButtonTooltip'
 
 function App() {
   return (
