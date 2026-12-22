@@ -9,8 +9,6 @@ pids
 *.pid.lock
 
 # Directory for built application
-dist/
-dist-ssr/
 
 # Node modules
 node_modules/

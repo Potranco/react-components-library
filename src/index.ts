@@ -1,2 +1,2 @@
 export * from './components/hola';
-export * from './components/ButtonTooltip/ButtonTooltip';
+export * from './components/ButtonTooltip';
