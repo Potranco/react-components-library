@@ -3,13 +3,20 @@ import { defineConfig } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
 import { resolve } from 'path';
 import dts from 'vite-plugin-dts';
+import cssInjectedByJsPlugin from 'vite-plugin-css-injected-by-js'
 
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
-    dts()
+    dts({
+      entryRoot: 'src',
+      tsconfigPath: './tsconfig.app.json',
+      insertTypesEntry: true,
+      exclude: ['src/App.tsx', 'src/main.tsx']
+    }),
+    cssInjectedByJsPlugin(),
   ],
   build: {
     lib: {
@@ -24,7 +31,13 @@ export default defineConfig({
         preserveModules: true,
         preserveModulesRoot: 'src',
         entryFileNames: '[name].js',
-        assetFileNames: 'assets/[name][extname]'
+        assetFileNames: (assetInfo) => {
+          if (assetInfo.name?.endsWith('.css')) {
+            return '[name][extname]'
+          }
+          return 'assets/[name][extname]'
+        },
+        
       }
     }
   }
